@@ -6,7 +6,7 @@ Automatically sends a personalized birthday email to people whose birthday match
 
 1. Reads `birthdays.csv` to check if anyone has a birthday today
 2. Picks a random letter template from `letter_templates/`
-3. Replaces the `[NAME]` placeholder with the person's name
+3. Replaces the `[NAME]` and `[SENDER]` placeholders with the person's name and sender's name
 4. Sends the email via Gmail SMTP
 
 ## Setup
@@ -20,6 +20,7 @@ Automatically sends a personalized birthday email to people whose birthday match
    ```
    MY_EMAIL="your_email@gmail.com"
    PASSWORD="your_app_password"
+   SENDER_NAME="Your Name"
    ```
    > You need a Gmail [App Password](https://myaccount.google.com/apppasswords) (requires 2FA enabled).
 
