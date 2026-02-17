@@ -1,0 +1,4 @@
+.env
+birthdays.csv
+__pycache__/
+.idea/
