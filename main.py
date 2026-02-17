@@ -9,6 +9,7 @@ load_dotenv()
 
 MY_EMAIL = os.environ["MY_EMAIL"]
 PASSWORD = os.environ["PASSWORD"]
+SENDER_NAME = os.environ["SENDER_NAME"]
 
 # 1. Check if today matches a birthday in birthdays.csv
 today = dt.datetime.now()
@@ -22,7 +23,7 @@ else:
         # 2. Pick a random letter template and replace [NAME]
         template_path = f"letter_templates/letter_{random.randint(1, 3)}.txt"
         with open(template_path) as file:
-            letter = file.read().replace("[NAME]", row["name"])
+            letter = file.read().replace("[NAME]", row["name"]).replace("[SENDER]", SENDER_NAME)
 
         # 3. Send the email
         with smtplib.SMTP("smtp.gmail.com", 587) as connection:
